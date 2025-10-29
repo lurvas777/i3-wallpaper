@@ -1,0 +1,10 @@
+[Unit]
+Description=Set a new wallpaper, handled by i3-wallpaper
+
+[Timer]
+# NOTE: Chagne the interval to your preference
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

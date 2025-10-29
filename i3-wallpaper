@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Check if the x server is running, if not exit
+if ! xset q &>/dev/null; then
+	exit 0
+fi
+
+# NOTE: Change the paths to look for background pictures
+wallpaper_dirs=(~/Pictures/wallpapers/)
+
+# NOTE: Change formats (file endings) to looks for
+wallpaper_extensions=()
+for ext in jpg jpeg png bmp gif wepb; do
+	wallpaper_extensions+=("-e" "$ext")
+done
+
+# Pick random wallpaper
+wallpaper=$(fdfind "${wallpaper_extensions[@]}" . "${wallpaper_dirs[@]}" | shuf -n 1)
+
+# NOTE: Change the fill method if needed
+feh --bg-fill "$wallpaper"

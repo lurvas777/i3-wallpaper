@@ -1,0 +1,15 @@
+[Unit]
+Description=i3-wallpaper sets a wallpaper with feh on a rotation schedule
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+# Make sure common bin dirs are in PATH for systemd-run environment
+Environment=PATH=/home/%u/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Run script through bash and pipe output to systemd-cat so nothing is lost
+ExecStart=/bin/bash -lc '/home/%u/.local/bin/i3-wallpaper 2>&1 | systemd-cat -t i3-wallpaper'
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
