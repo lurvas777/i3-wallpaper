@@ -1,34 +1,71 @@
 # i3-wallpaper
 
-Simple cyclic wallpaper service for i3wm
-Simple cyclic wallpaper service for i3wm
+<!--toc:start-->
+- [i3-wallpaper](#i3-wallpaper)
+  - [License](#license)
+  - [Requirements](#requirements)
+  - [Install (using pixi)](#install-using-pixi)
+  - [Updating](#updating)
+  - [Reload services](#reload-services)
+  - [Refresh wallpaper](#refresh-wallpaper)
+<!--toc:end-->
+
+
+Simple cyclic wallpaper service using systemd user services.
+
+Despite the name, this does **not** depend on i3 and works with any X11-based
+window manager. However, this service and scripts are very useful for controlling
+the wallpaper when using i3wm.
+
+## License
+
+MIT License — see the LICENSE file.
 
 ## Requirements
 
-- pixi (<https://pixi.sh>)
-- feh (<https://feh.finalrewind.org/>)
+- pixi — https://pixi.sh
+- feh — https://feh.finalrewind.org/
 - x11-xserver-utils
+- fd / fdfind
 
 ## Install (using pixi)
 
-Change the settings to what it needed, see the notes in the script and service files.
+Adjust paths and settings in the script and unit files as needed.
 
 From the repo root:
 
     pixi run install
 
-This will symlink the wallpaper script to ~/.local/bin, install the systemd user
-unit and timer into ~/.config/systemd/user, reload the user systemd manager,
-enable the service and timer, then finally run the service once immediately.
+This will:
 
-Add this line to the i3wm config file to execute the service script ones at the
-start after i3 had loaded.
+- Symlink the wallpaper script to `~/.local/bin`
+- Symlink the systemd **user** service and timer to `~/.config/systemd/user`
+- Reload the user systemd manager
+- Enable and start the timer
+- Run the wallpaper service once immediately
 
-    exec_always --no-startup-id systemctl --user start i3-wallpaper.service
+The timer will automatically trigger the service after login and periodically
+thereafter.
 
-This will enable i3-wallpaper to run and set the wallpaper after login and i3wm
-had loaded.
+## Updating
 
-## License
+After pulling new changes from Git:
 
-This code is under MIT license, see the LICENSE file for more information.
+    pixi run install
+
+This safely updates symlinks, reloads systemd, and restarts the timer.
+
+## Reload services
+
+If the services goes down for some reason, use the reload task:
+
+    pixi run reload_services
+
+This safely closes reloads the restarts the services.
+
+## Refresh wallpaper
+
+To refresh the wallpaper, either run the script directly or run the pixi task:
+
+    /home/$USER/.local/bin/i3-wallpaper 2>&1
+    pixi run reload_services

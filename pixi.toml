@@ -3,11 +3,14 @@ authors = ["Malte Johansson <maltej@axis.com>"]
 channels = ["conda-forge"]
 name = "i3-wallpaper"
 platforms = ["linux-64"]
-version = "0.1.0"
-
-[tasks]
+version = "0.2.0"
 
 [tasks.install]
-cmd = "bash install-user.sh"
+cmd = "bash install-services.sh"
 
-[dependencies]
+[tasks.reload_service]
+cmd = "bash reload-services.sh"
+
+[tasks.refresh]
+cmd = "/home/$USER/.local/bin/i3-wallpaper 2>&1 | systemd-cat -t i3-wallpaper"
+
